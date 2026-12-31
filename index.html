@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amati Studio Kreatif — Katalog Template Canva Banner Sidang</title>
+  <meta name="description" content="Katalog resmi template Canva banner sidang skripsi, tesis, dan yudisium oleh Amati Studio Kreatif. 100% produk digital siap edit sendiri di HP/laptop, rasio 60×160 cm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Floating Adaptive Glass Pill Navigation (Stride architecture) -->
+  <header id="public-nav" class="nav" aria-label="Navigasi Utama">
+    <a class="brand" href="#/" aria-label="Amati Studio Kreatif Beranda">
+      <img class="brand-logo" src="./image/logo-amati.png" alt="Amati Studio Kreatif" />
+    </a>
+
+    <nav class="pill" id="nav-pill" aria-label="Bagian Halaman">
+      <span class="hl" id="nav-hl"></span>
+      <a href="#/" data-sec="hero" class="on">Unggulan</a>
+      <a href="#/#katalog" data-sec="katalog">Katalog</a>
+      <a href="#/#bandingkan" data-sec="bandingkan">Bandingkan</a>
+    </nav>
+
+    <div class="acts">
+      <button id="nav-shortlist-btn" class="chip ic" type="button" aria-label="Lihat daftar bandingkan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="badge" id="nav-badge">0</span>
+      </button>
+      <a class="cta" href="#/admin">Panel Admin</a>
+    </div>
+  </header>
+
+  <!-- Main App Root -->
+  <div id="app-root"></div>
+
+  <!-- Full-Resolution PNG Lightbox (DTL-2) -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Resolusi Penuh">
+    <div class="lightbox-shell">
+      <div class="lightbox-top">
+        <span id="lightbox-caption" class="mono"></span>
+        <button id="lightbox-close" class="circle-btn circle-btn--light" type="button" aria-label="Tutup pratinjau">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button id="lightbox-prev" class="circle-btn circle-btn--light" type="button" aria-label="Gambar sebelumnya">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Pratinjau resolusi penuh" />
+        <button id="lightbox-next" class="circle-btn circle-btn--light" type="button" aria-label="Gambar berikutnya">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation / Alert Modal (TPL-6, KAT-5) -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="dialog-card">
+      <div class="dialog-icon-wrap" id="confirm-icon-wrap">
+        <i data-lucide="alert-triangle"></i>
+      </div>
+      <h3 id="confirm-title" class="dialog-title">Konfirmasi</h3>
+      <p id="confirm-message" class="dialog-desc"></p>
+      <div class="dialog-actions" id="confirm-actions"></div>
+    </div>
+  </div>
+
+  <!-- Admin CRUD Form Modal -->
+  <div id="form-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+    <div class="dialog-card dialog-card--wide">
+      <div class="dialog-head">
+        <div>
+          <p id="form-modal-eyebrow" class="mono dialog-eyebrow">MANAJEMEN DATA</p>
+          <h3 id="form-modal-title" class="dialog-title">Formulir</h3>
+        </div>
+        <button id="form-modal-close" class="circle-btn" type="button" aria-label="Tutup formulir">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="form-modal-body" class="dialog-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./three-stage.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

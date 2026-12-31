@@ -1,0 +1,55 @@
+# Amati Studio Kreatif — 3D Megaphone "A" Brand Emblem (metres, Z-up, front faces -Y -> +Z in glTF)
+# Faithfully sculpted from official logo-amati.png: bold slanted "A" merged with megaphone bell + 2 sound waves!
+
+# 1. Main Left Leg + Upper Megaphone Body + Flared Horn (clean extruded 2D silhouette, depth 0.056m, beveled!)
+_a_left_horn = extrude2d([
+  (-0.220, -0.240),
+  (-0.125, -0.240),
+  (-0.045,  0.040),
+  ( 0.035,  0.025),
+  ( 0.145, -0.025),
+  ( 0.165, -0.025),
+  ( 0.165,  0.255),
+  ( 0.145,  0.255),
+  ( 0.035,  0.175),
+  (-0.105,  0.155)
+], -0.028, 0.028) | rot(90, 0, 0) | bevel(all, 0.006, segs=3)
+
+# 2. Bold Horizontal Crossbar of the "A"
+_a_bar = extrude2d([
+  (-0.068, -0.105),
+  ( 0.122, -0.105),
+  ( 0.142, -0.038),
+  (-0.048, -0.038)
+], -0.026, 0.026) | rot(90, 0, 0) | bevel(all, 0.005, segs=3)
+
+# 3. Lower-Right Slanted Leg Foot of the "A"
+_a_foot_r = extrude2d([
+  ( 0.028, -0.240),
+  ( 0.118, -0.240),
+  ( 0.088, -0.130),
+  (-0.002, -0.130)
+], -0.026, 0.026) | rot(90, 0, 0) | bevel(all, 0.005, segs=3)
+
+# 4. Lower-Right Corner Accent Triangle (exact detail from official Amati logo)
+_a_corner = extrude2d([
+  ( 0.132, -0.130),
+  ( 0.176, -0.130),
+  ( 0.176, -0.232)
+], -0.026, 0.026) | rot(90, 0, 0) | bevel(all, 0.004, segs=2)
+
+# 5. Rounded Megaphone Mouth Rim Bar (vertical pill on right edge of horn)
+_mouth_rim = cyl(0.017, 0.285, at=(0.165, 0, 0.115), segs=24) | bevel(all, 0.006, segs=3)
+
+amati_body = _a_left_horn | add(_a_bar) | add(_a_foot_r) | add(_a_corner) | add(_mouth_rim) | mat("aluminum", color="#4e2a9e", metallic=0.78, roughness=0.24)
+
+# 6. Two Sculpted Curved Sound Waves radiating right from the Megaphone Mouth (Amati Bright Violet & Gold!)
+_wave1 = arc_tube((0.185, 0, 0.115), rx=0.068, rz=0.072, start=-42, end=42, r=0.012, segs=20)
+_wave2 = arc_tube((0.195, 0, 0.115), rx=0.112, rz=0.118, start=-44, end=44, r=0.012, segs=22)
+sound_wave_1 = _wave1 | mat("aluminum", color="#8b5cf6", metallic=0.82, roughness=0.20)
+sound_wave_2 = _wave2 | mat("gold", color="#f3c86a", metallic=0.92, roughness=0.18)
+
+light("area", at=(-0.8, -1.2, 0.8), look=(0.04, 0, 0.02), power=140, size=0.8)
+light("area", at=(1.0, 0.8, 0.6), look=(0.04, 0, 0.02), power=90, size=0.7)
+camera((0.36, -0.88, 0.18), (0.04, 0, 0.02), fov=36)
+render(size=(720, 720), spp=20)

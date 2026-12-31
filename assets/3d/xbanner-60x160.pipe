@@ -1,0 +1,47 @@
+# Amati Studio Kreatif (banner-sidang-showcase) — Standing X-Banner 60x160 cm (metres, Z-up)
+# Authentic white vinyl/flexi backing (#f5f4f0) + dark matte X-frame + central spider hub + 4 metal grommets
+
+# 1. White Vinyl Banner Backing Sheet (0.60m x 1.60m, centered at z = 0.94m, y = 0)
+# Back side is clean matte white just like real Indonesian Flexi/Albatros X-Banner material!
+banner_back = box(0.60, 0.004, 1.60, at=(0, 0, 0.94)) | mat("fabric", color="#f5f4f0", roughness=0.86)
+
+# 2. Four Silver Metal Corner Grommets / Mata Ayam (4 corners of the banner)
+_eye_tl = pipe(0.011, 0.006, 0.009, segs=20) | rot(90, 0, 0) | move(-0.278, 0, 1.716)
+_eye_tr = pipe(0.011, 0.006, 0.009, segs=20) | rot(90, 0, 0) | move( 0.278, 0, 1.716)
+_eye_bl = pipe(0.011, 0.006, 0.009, segs=20) | rot(90, 0, 0) | move(-0.278, 0, 0.164)
+_eye_br = pipe(0.011, 0.006, 0.009, segs=20) | rot(90, 0, 0) | move( 0.278, 0, 0.164)
+grommets = _eye_tl | add(_eye_tr) | add(_eye_bl) | add(_eye_br) | mat("chrome", color="#d8d6de", metallic=0.9, roughness=0.22)
+
+# 3. Central X-Spider Hub (behind center of banner at y = 0.20, z = 0.86)
+_hub_core = cyl(0.032, 0.056, segs=24) | rot(90, 0, 0) | bevel(all, 0.005, segs=2) | move(0, 0.20, 0.86)
+_hub_collar = box(0.054, 0.068, 0.072, at=(0, 0.20, 0.86)) | bevel(all, 0.008, segs=2)
+hub = _hub_core | add(_hub_collar) | mat("plastic", color="#1b1824", roughness=0.45)
+
+# 4. Upper X-Arms (2 curved black fiberglass rods from hub to top-left & top-right eyelets)
+_arm_tl = tube([(0, 0.20, 0.86), (-0.11, 0.17, 1.24), (-0.23, 0.09, 1.56), (-0.278, 0.018, 1.716)], r=0.0065, segs=16)
+_arm_tr = tube([(0, 0.20, 0.86), ( 0.11, 0.17, 1.24), ( 0.23, 0.09, 1.56), ( 0.278, 0.018, 1.716)], r=0.0065, segs=16)
+
+# 5. Lower X-Legs (2 sturdy black legs from hub through bottom eyelets down to floor)
+_leg_bl = tube([(0, 0.20, 0.86), (-0.15, 0.11, 0.48), (-0.278, 0.018, 0.164), (-0.315, -0.010, 0.012)], r=0.0085, segs=16)
+_leg_br = tube([(0, 0.20, 0.86), ( 0.15, 0.11, 0.48), ( 0.278, 0.018, 0.164), ( 0.315, -0.010, 0.012)], r=0.0085, segs=16)
+
+# 6. Rear Tripod Support Leg (from hub back & down to floor)
+_leg_rear = tube([(0, 0.20, 0.86), (0, 0.38, 0.46), (0, 0.56, 0.012)], r=0.009, segs=16)
+
+x_frame = _arm_tl | add(_arm_tr) | add(_leg_bl) | add(_leg_br) | add(_leg_rear) | mat("brushed_steel", color="#221e2e", metallic=0.65, roughness=0.35)
+
+# 7. Rubber Foot Caps (3 floor points) + 4 Corner Hook Tips
+_cap_bl = cyl(0.014, 0.024, z0=0, at=(-0.315, -0.010, 0), segs=18) | bevel(all, 0.003, segs=2)
+_cap_br = cyl(0.014, 0.024, z0=0, at=( 0.315, -0.010, 0), segs=18) | bevel(all, 0.003, segs=2)
+_cap_rr = cyl(0.015, 0.024, z0=0, at=( 0.000,  0.560, 0), segs=18) | bevel(all, 0.003, segs=2)
+_hook_tl = sphere(0.011, at=(-0.278, 0.016, 1.716), segs=14)
+_hook_tr = sphere(0.011, at=( 0.278, 0.016, 1.716), segs=14)
+_hook_bl = sphere(0.011, at=(-0.278, 0.016, 0.164), segs=14)
+_hook_br = sphere(0.011, at=( 0.278, 0.016, 0.164), segs=14)
+caps = _cap_bl | add(_cap_br) | add(_cap_rr) | add(_hook_tl) | add(_hook_tr) | add(_hook_bl) | add(_hook_br) | mat("rubber", color="#121018", roughness=0.82)
+
+light("area", at=(1.8, 2.2, 2.2), look=(0, 0.1, 0.9), power=420, size=1.4)
+light("area", at=(-1.8, -2.0, 1.8), look=(0, 0.1, 0.9), power=300, size=1.4)
+# Rear-3/4 preview camera so we can inspect the white back + X-frame spider hub clearly!
+camera((1.45, 2.15, 1.05), (0, 0.1, 0.88), fov=38)
+render(size=(720, 960), spp=20)
