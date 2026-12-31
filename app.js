@@ -960,14 +960,14 @@
                 <ul>
                   <li><a class="foot__link" href="#/#cara-pakai" data-scroll-sec="cara-pakai">3 Langkah di Canva</a></li>
                   <li><a class="foot__link" href="#/#katalog" data-scroll-sec="katalog">Filter 1–9 Slot Orang</a></li>
-                  <li><a class="foot__link" href="#/template/contoh-tidak-ada">Uji State 404 (DTL-4)</a></li>
+                  <li><a class="foot__link" href="#/#katalog" data-scroll-sec="katalog">Semua Template Rp 15.000</a></li>
                 </ul>
               </div>
               <div>
                 <h3 class="mono">Studio</h3>
                 <ul>
-                  <li><a class="foot__link" href="#/admin">Panel Admin</a></li>
-                  <li><a class="foot__link" href="#/admin/login">Login Pengelola</a></li>
+                  <li><a class="foot__link" href="https://wa.me/${(state.settings?.whatsappNumber || "6282147967841").replace(/\D/g, "")}?text=${encodeURIComponent("Halo Amati Studio Kreatif, saya ingin tanya akses Template Canva banner sidang.")}" target="_blank" rel="noopener noreferrer">Chat Admin via WA</a></li>
+                  <li><a class="foot__link" href="https://wa.me/${(state.settings?.whatsappNumber || "6282147967841").replace(/\D/g, "")}?text=${encodeURIComponent("Halo Amati Studio Kreatif, saya ingin tanya layanan Jasa Custom Desain.")}" target="_blank" rel="noopener noreferrer">Jasa Custom Desain</a></li>
                   <li><a class="foot__link" href="#/" data-scroll-sec="hero">Kembali ke Atas ↑</a></li>
                 </ul>
               </div>
@@ -984,8 +984,7 @@
               <span class="mono" style="font-size:11.5px">© 2026 AMATI STUDIO KREATIF · ONLY TEMPLATE CANVA</span>
             </div>
             <div class="foot__base-links">
-              <span class="mono" style="font-size:11px;opacity:.75">RASIO 60×160 CM · PRODUK DIGITAL</span>
-              <a class="foot__link" href="#/admin" style="color:#fff;font-weight:700">Panel Admin →</a>
+              <span class="mono" style="font-size:11px;opacity:.75">RASIO 60×160 CM · PRODUK DIGITAL · RP 15.000</span>
             </div>
           </div>
         </footer>
